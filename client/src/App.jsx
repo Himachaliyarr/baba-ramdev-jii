@@ -48,6 +48,8 @@ const reelCardDetails = {
   },
 };
 
+const whatsappEnquiryUrl = "https://wa.me/917976653204";
+
 function renderReelCard(node) {
   const reel = reelCardDetails[node.attribs.title];
   const iframeProps = attributesToProps(node.attribs);
@@ -218,6 +220,14 @@ function renderPage() {
       }
 
       const props = attributesToProps(node.attribs);
+      const isWhatsAppLink =
+        node.name === "a" &&
+        node.attribs.class?.includes("border-whatsapp-green");
+      if (isWhatsAppLink) {
+        props.href = whatsappEnquiryUrl;
+        props.target = "_blank";
+        props.rel = "noopener noreferrer";
+      }
       if (node.attribs.class?.startsWith("relative aspect-[9/16] rounded-lg")) {
         props.className += " snap-start";
       }
@@ -235,7 +245,7 @@ function renderPage() {
       delete props.onclick;
       delete props.onsubmit;
 
-      if (inlineClick)
+      if (inlineClick && !isWhatsAppLink)
         props.onClick = (event) => handleInlineHandler(inlineClick, event);
       if (inlineSubmit)
         props.onSubmit = (event) => handleInlineHandler(inlineSubmit, event);
