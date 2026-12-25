@@ -1,8 +1,9 @@
-import { createElement, useEffect } from "react";
+import { createElement, useEffect, useRef, useState } from "react";
 import parse, { attributesToProps, domToReact } from "html-react-parser";
 import pageMarkup from "./pageMarkup.js";
 import generateOrderReceiptPdf from "./receipt.js";
 import legacyBehavior from "./legacyBehavior.js?raw";
+import "./reels.css";
 
 const allowedHandlers = new Set([
   "setLanguage",
@@ -27,133 +28,105 @@ const localImageByAlt = {
 
 const reelCardDetails = {
   "Baba Ramdev Ji Maharaj Instagram reel 1": {
-    views: "1.5K",
-    duration: "0:30",
-    caption: "॥ जय माता दी ॥",
+    thumbnail: "/assets/reels/reel-1.jpg",
+    profileImage: "/assets/reels/profile-ramadhani_ni_mahima.jpg",
+    author: "Ramadhani ni Mahima",
+    caption: "Baba sabki sunte hai ❤️",
   },
   "Baba Ramdev Ji Maharaj Instagram reel 2": {
-    views: "2.8K",
-    duration: "0:28",
-    caption: "॥ रामलला की आरती ॥",
+    thumbnail: "/assets/reels/reel-2.jpg",
+    profileImage: "/assets/reels/profile-ramadhani_ni_mahima.jpg",
+    author: "Ramadhani ni Mahima",
+    caption: "Baba se jo maangte hai vo milta he",
   },
   "Baba Ramdev Ji Maharaj Instagram reel 3": {
-    views: "3.2K",
-    duration: "0:32",
-    caption: "॥ प्रेरणा की कहानी ॥",
+    thumbnail: "/assets/reels/reel-3.jpg",
+    profileImage: "/assets/reels/profile-ramadhani_ni_mahima.jpg",
+    author: "Ramadhani ni Mahima",
+    caption: "Baba Ramdev ji ke parche 🙏 jai baba ri sa",
   },
   "Baba Ramdev Ji Maharaj Instagram reel 4": {
-    views: "1.1K",
-    duration: "0:20",
-    caption: "॥ Keep Going ॥",
+    thumbnail: "/assets/reels/reel-4.jpg",
+    profileImage: "/assets/reels/profile-lifewith.kapil.jpg",
+    author: "Kapil vyas",
+    caption: "Baba Ramdev ji Temple, Jodhpur ❤️",
   },
 };
 
 const whatsappEnquiryUrl = "https://wa.me/917976653204";
 
-function renderReelCard(node) {
-  const reel = reelCardDetails[node.attribs.title];
-  const iframeProps = attributesToProps(node.attribs);
-  iframeProps.className = "absolute border-0";
-  iframeProps.style = {
-    position: "absolute",
-    top: 0,
-    left: 0,
-    width: "calc(100% + 16px)",
-    height: "100%",
-  };
+function ReelCard({ title, embedUrl, reel }) {
+  const dialogRef = useRef(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const reelUrl = embedUrl.replace(/\/embed\/?$/, "/");
 
-  const icon = (name, className) =>
-    createElement(
-      "span",
-      {
-        className: `material-symbols-outlined ${className}`,
-        "aria-hidden": "true",
-      },
-      name,
-    );
+  function openPlayer() {
+    setIsOpen(true);
+    dialogRef.current?.showModal();
+  }
 
-  return createElement(
-    "div",
-    { className: "absolute inset-0 overflow-hidden" },
-    createElement("iframe", iframeProps),
-    createElement(
-      "div",
-      {
-        className: "pointer-events-none absolute inset-0 text-white",
-      },
-      createElement(
-        "div",
-        {
-          className:
-            "absolute inset-x-0 top-0 flex items-center justify-between bg-dark-brown px-3 py-3",
-        },
-        createElement(
-          "a",
-          {
-            className:
-              "pointer-events-auto flex min-w-0 items-center gap-2 text-inherit no-underline",
-            href: "https://www.instagram.com/ramdhani_ni_mahima/",
-            target: "_blank",
-            rel: "noopener noreferrer",
-            "aria-label": "Ramdhani Ni Mahima Instagram profile",
-          },
-          createElement(
-            "span",
-            {
-              className:
-                "flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-temple-gold bg-dark-brown text-[10px] font-bold text-temple-gold",
-            },
-            "VD",
-          ),
-          createElement(
-            "div",
-            { className: "min-w-0 leading-tight" },
-            createElement(
-              "p",
-              { className: "truncate text-xs font-semibold" },
-              "Ramdhani Ni Mahima",
-            ),
-            createElement(
-              "p",
-              { className: "text-[11px] text-white/85" },
-              "Original Audio",
-            ),
-          ),
-        ),
-        icon("movie", "text-2xl"),
-      ),
-      createElement(
-        "div",
-        {
-          className:
-            "absolute inset-x-0 bottom-0 bg-black px-3 pb-4 pt-3 text-center",
-        },
-        createElement(
-          "div",
-          { className: "mb-3 flex items-center justify-between text-xs" },
-          createElement(
-            "span",
-            { className: "flex items-center gap-1" },
-            icon("visibility", "text-base"),
-            reel.views,
-          ),
-          createElement(
-            "span",
-            { className: "rounded-full bg-black/70 px-2 py-0.5" },
-            reel.duration,
-          ),
-        ),
-        createElement(
-          "p",
-          { className: "text-sm font-bold leading-tight sm:text-base" },
-          reel.caption,
-        ),
-        createElement("div", {
-          className: "mx-auto mt-3 h-1 w-16 rounded-full bg-temple-gold",
-        }),
-      ),
-    ),
+  return (
+    <div className="reel-card-wrap">
+      <button
+        type="button"
+        className="reel-card"
+        onClick={openPlayer}
+        aria-label={title + " खोलें"}
+        aria-haspopup="dialog"
+      >
+        <span className="reel-card__header">
+          <span className="reel-card__avatar" aria-hidden="true">
+            <img src={reel.profileImage} alt="" loading="lazy" />
+          </span>
+          <span className="reel-card__identity">
+            <strong>{reel.author}</strong>
+            <small>Instagram Reel</small>
+          </span>
+          <svg className="reel-card__mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="3" stroke="currentColor" strokeWidth="2" />
+            <path d="M3 9h18M8 3l4 6M15 3l4 6" stroke="currentColor" strokeWidth="2" />
+          </svg>
+        </span>
+        <img className="reel-card__image" src={reel.thumbnail} alt="" loading="lazy" />
+        <span className="reel-card__footer">
+          <strong>{reel.caption}</strong>
+          <span className="reel-card__line" />
+        </span>
+      </button>
+      <dialog
+        ref={dialogRef}
+        className="reel-dialog"
+        aria-label={title}
+        onClose={() => setIsOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) dialogRef.current?.close();
+        }}
+      >
+        <div className="reel-dialog__bar">
+          <strong>{reel.author}</strong>
+          <button type="button" onClick={() => dialogRef.current?.close()} aria-label="बंद करें">✕</button>
+        </div>
+        {isOpen && (
+          <iframe
+            className="reel-dialog__frame"
+            src={embedUrl}
+            title={title}
+            allow="autoplay; encrypted-media; picture-in-picture; web-share"
+            allowFullScreen
+            referrerPolicy="strict-origin-when-cross-origin"
+          />
+        )}
+        <a className="reel-dialog__link" href={reelUrl} target="_blank" rel="noopener noreferrer">
+          Instagram पर देखें ↗
+        </a>
+      </dialog>
+    </div>
   );
+}
+
+function renderReelCard(node) {
+  const title = node.attribs.title;
+  return <ReelCard title={title} embedUrl={node.attribs.src} reel={reelCardDetails[title]} />;
 }
 
 function parseArguments(source, event) {
@@ -197,7 +170,7 @@ function renderPage() {
   const markup = pageMarkup
     .replace(
       "grid grid-cols-2 lg:grid-cols-4 gap-gutter-md lg:gap-gutter-lg",
-      "grid grid-flow-col auto-cols-[min(240px,100%)] gap-gutter-md overflow-x-auto snap-x snap-mandatory pb-2 lg:grid-flow-row lg:auto-cols-auto lg:grid-cols-4 lg:overflow-visible lg:pb-0 lg:gap-gutter-lg",
+      "reel-grid",
     )
     .replace(
       '<input type="text" required',
@@ -227,9 +200,6 @@ function renderPage() {
         props.href = whatsappEnquiryUrl;
         props.target = "_blank";
         props.rel = "noopener noreferrer";
-      }
-      if (node.attribs.class?.startsWith("relative aspect-[9/16] rounded-lg")) {
-        props.className += " snap-start";
       }
       if (node.name === "img" && localImageByAlt[node.attribs.alt]) {
         props.src = localImageByAlt[node.attribs.alt];

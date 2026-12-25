@@ -1,0 +1,184 @@
+.reel-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: min(82%, 340px);
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 2px 2px 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #d99b26 transparent;
+}
+
+.reel-card-wrap {
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.reel-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  overflow: hidden;
+  border: 2px solid #d99b26;
+  border-radius: 20px;
+  background: #341301;
+  color: white;
+  cursor: pointer;
+  text-align: left;
+  box-shadow: 0 3px 10px rgb(52 19 1 / 18%);
+}
+
+.reel-card:focus-visible,
+.reel-dialog button:focus-visible,
+.reel-dialog__link:focus-visible {
+  outline: 3px solid #fdba45;
+  outline-offset: 2px;
+}
+
+.reel-card__image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: contain;
+  background: #000;
+}
+
+.reel-card__header,
+.reel-card__footer {
+  width: 100%;
+  padding: 12px;
+}
+
+.reel-card__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.reel-card__avatar {
+  display: block;
+  flex: 0 0 32px;
+  width: 32px;
+  height: 32px;
+  overflow: hidden;
+  border: 1px solid #d99b26;
+  border-radius: 50%;
+  background: #341301;
+}
+
+.reel-card__avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-card__identity {
+  display: grid;
+  min-width: 0;
+  flex: 1;
+  line-height: 1.25;
+}
+
+.reel-card__identity strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13px;
+}
+
+.reel-card__identity small {
+  font-size: 11px;
+  color: #f8ece1;
+}
+
+.reel-card__mark {
+  display: block;
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+}
+
+.reel-card__footer {
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.reel-card__line {
+  width: 64px;
+  height: 4px;
+  margin: 2px auto 0;
+  border-radius: 999px;
+  background: #d99b26;
+}
+
+.reel-dialog {
+  position: fixed;
+  inset: 0;
+  width: min(420px, calc(100% - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid #d99b26;
+  border-radius: 16px;
+  background: #17100d;
+  color: white;
+}
+
+.reel-dialog::backdrop {
+  background: rgb(0 0 0 / 75%);
+}
+
+.reel-dialog__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+}
+
+.reel-dialog__bar button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.reel-dialog__frame {
+  display: block;
+  width: 100%;
+  height: min(650px, 70dvh);
+  border: 0;
+  background: #17100d;
+}
+
+.reel-dialog__link {
+  display: block;
+  padding: 12px;
+  color: #fdba45;
+  text-align: center;
+  text-decoration: underline;
+}
+
+@media (min-width: 768px) {
+  .reel-grid {
+    grid-auto-flow: row;
+    grid-auto-columns: auto;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    padding: 0;
+  }
+}
+
+@media (min-width: 1024px) {
+  .reel-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
