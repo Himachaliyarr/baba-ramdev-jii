@@ -198,13 +198,6 @@ function renderPage() {
       if (isFloralOrnament(node)) {
         return <></>;
       }
-      if (
-        node.name === "a" &&
-        node.attribs.class?.split(/\s+/).includes("fixed") &&
-        node.attribs.class.includes("border-whatsapp-green")
-      ) {
-        return <></>;
-      }
       if (node.name === "iframe" && reelCardDetails[node.attribs.title]) {
         return renderReelCard(node);
       }
