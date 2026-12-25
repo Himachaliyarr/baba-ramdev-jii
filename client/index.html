@@ -1,167 +1,268 @@
 <!doctype html>
 <html lang="hi" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>बाबा रामदेव जी महाराज — Sacred Kesariya Edition</title>
-  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
-globalThis.tailwind = globalThis.tailwind || {};
-globalThis.tailwind.config = {
-  darkMode: 'class',
-  theme: {
-    extend: {
-      colors: {
-        'deep-saffron': '#C66A19',
-        'temple-gold': '#D6A746',
-        'warm-ivory': '#FFF8EB',
-        'deep-maroon': '#701F2B',
-        'soft-beige': '#EDE0C9',
-        'dark-brown': '#38251D',
-        'light-primary': '#701F2B',
-        'light-on-primary': '#FFF8EB',
-        'light-primary-container': '#C66A19',
-        'light-on-primary-container': '#281610',
-        'light-secondary': '#D6A746',
-        'light-on-secondary': '#291710',
-        'light-surface': '#FFF8EB',
-        'light-on-surface': '#38251D',
-        'light-surface-container-low': '#F7ECD9',
-        'light-surface-container': '#EDE0C9',
-        'light-surface-container-high': '#E3D1B4',
-        'light-on-surface-variant': '#584239',
-        'light-outline': '#8C7167',
-        'light-outline-variant': '#DBC2B2',
-        'dark-primary': '#F89140',
-        'dark-on-primary': '#301400',
-        'dark-surface': '#291710',
-        'dark-on-surface': '#FFF8EB',
-        'dark-surface-container': '#38251D',
-        'dark-on-surface-variant': '#DFC0B4',
-        'dark-outline': '#A78B80',
-      },
-      borderRadius: {
-        'sm': '6px',
-        'DEFAULT': '12px',
-        'md': '16px',
-        'lg': '24px',
-        'xl': '32px',
-        'full': '9999px',
-      },
-      spacing: {
-        'gutter-xs': '4px',
-        'gutter-sm': '8px',
-        'gutter-md': '16px',
-        'gutter-lg': '24px',
-        'gutter-xl': '32px',
-        'section': '64px',
-        'page-margin': '24px',
-      },
-      fontFamily: {
-        'display': ['"Noto Serif Devanagari"', 'sans-serif'],
-        'headline': ['"Noto Serif Devanagari"', 'sans-serif'],
-        'title': ['"Poppins"', 'sans-serif'],
-        'body': ['"Poppins"', 'sans-serif'],
-        'label': ['"Poppins"', 'sans-serif'],
-      },
-      fontSize: {
-        'display-lg': ['48px', { lineHeight: '60px', letterSpacing: '-0.25px', fontWeight: '700' }],
-        'display-lg-mobile': ['32px', { lineHeight: '42px', letterSpacing: '0px', fontWeight: '700' }],
-        'headline-lg': ['36px', { lineHeight: '46px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-lg-mobile': ['26px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '600' }],
-        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
-        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
-        'body-lg': ['17px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
-        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
-        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.25px', fontWeight: '600' }],
-        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.5px', fontWeight: '500' }],
-      },
-      transitionDuration: {
-        'state-change': '180ms',
-        'surface-enter': '300ms',
-        'surface-exit': '200ms',
-      },
-      transitionDelay: {
-        'state-change': '0ms',
-        'surface-enter': '0ms',
-        'surface-exit': '0ms',
-      },
-      transitionTimingFunction: {
-        'state-change': 'ease-out',
-        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
-        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
-      },
-    },
-  },
-};
-if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
-</script>
-  <script>
-    if (window.tailwind && window.tailwind.config && window.tailwind.config.theme && window.tailwind.config.theme.extend) {
-      Object.assign(window.tailwind.config.theme.extend.colors, {
-        'deep-maroon': '#4E270F',
-        'dark-brown': '#341301',
-        'deep-saffron': '#9B4500',
-        'temple-gold': '#D99B26',
-        'warm-ivory': '#FFF8F4',
-        'soft-beige': '#F8ECE1',
-        'light-primary': '#4E270F',
-        'light-on-primary': '#FFF8F4',
-        'light-primary-container': '#B45309',
-        'light-on-primary-container': '#FFFFFF',
-        'light-secondary': '#FDBA45',
-        'light-on-secondary': '#281900',
-        'light-surface': '#FFF8F4',
-        'light-on-surface': '#201B14',
-        'light-surface-container-low': '#FEF1E7',
-        'light-surface-container': '#F8ECE1',
-        'light-surface-container-high': '#F2E6DC',
-        'light-on-surface-variant': '#51443D',
-        'light-outline': '#84746C',
-        'light-outline-variant': '#D6C3BA',
-        'whatsapp-teal': '#0F766E',
-        'whatsapp-green': '#25D366',
-        'whatsapp-green-dark': '#15803D'
-      });
-      Object.assign(window.tailwind.config.theme.extend.fontFamily, {
-        display: ['"Tiro Devanagari Hindi"', '"Noto Serif Gujarati"', 'serif'],
-        headline: ['"Tiro Devanagari Hindi"', '"Noto Serif Gujarati"', 'serif'],
-        title: ['"Plus Jakarta Sans"', '"Hind"', '"Noto Sans Gujarati"', 'sans-serif'],
-        body: ['"Plus Jakarta Sans"', '"Hind"', '"Noto Sans Gujarati"', 'sans-serif'],
-        label: ['"Plus Jakarta Sans"', '"Hind"', '"Noto Sans Gujarati"', 'sans-serif']
-      });
-    }
-  </script>
-  <link href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&amp;family=Noto+Serif+Gujarati:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Hind:wght@400;500;600&amp;family=Noto+Sans+Gujarati:wght@400;500;600&amp;display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
-  <style>
-    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
-      display: inline-block;
-      width: 1em;
-      height: 1em;
-      line-height: 1 !important;
-      box-sizing: content-box;
-      overflow: hidden;
-      white-space: nowrap;
-      direction: ltr;
-      vertical-align: middle;
-    }
-    [hidden] { display: none !important; }
-    .sanctum-halo {
-      background: radial-gradient(circle at center, rgba(217, 155, 38, 0.45) 0%, rgba(180, 83, 9, 0.22) 45%, rgba(78, 39, 15, 0) 72%);
-    }
-    .mandala-cream-bg {
-      background: radial-gradient(circle at 50% 50%, #FFF8F4 35%, #F6E5D3 100%);
-    }
-    .mandala-peach-bg {
-      background: radial-gradient(circle at 50% 50%, #FEF3E8 30%, #F2DCC4 100%);
-    }
-  </style>
-
-</head>
-<body class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-temple-gold/30" data-stitch-vh="min-h-[1024px]===min-h-screen">
-  <div id="root"></div>
-  <script type="module" src="/src/main.jsx"></script>
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>बाबा रामदेव जी महाराज — Sacred Kesariya Edition</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      /** @type {import('tailwindcss').Config} */
+      globalThis.tailwind = globalThis.tailwind || {};
+      globalThis.tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "deep-saffron": "#C66A19",
+              "temple-gold": "#D6A746",
+              "warm-ivory": "#FFF8EB",
+              "deep-maroon": "#701F2B",
+              "soft-beige": "#EDE0C9",
+              "dark-brown": "#38251D",
+              "light-primary": "#701F2B",
+              "light-on-primary": "#FFF8EB",
+              "light-primary-container": "#C66A19",
+              "light-on-primary-container": "#281610",
+              "light-secondary": "#D6A746",
+              "light-on-secondary": "#291710",
+              "light-surface": "#FFF8EB",
+              "light-on-surface": "#38251D",
+              "light-surface-container-low": "#F7ECD9",
+              "light-surface-container": "#EDE0C9",
+              "light-surface-container-high": "#E3D1B4",
+              "light-on-surface-variant": "#584239",
+              "light-outline": "#8C7167",
+              "light-outline-variant": "#DBC2B2",
+              "dark-primary": "#F89140",
+              "dark-on-primary": "#301400",
+              "dark-surface": "#291710",
+              "dark-on-surface": "#FFF8EB",
+              "dark-surface-container": "#38251D",
+              "dark-on-surface-variant": "#DFC0B4",
+              "dark-outline": "#A78B80",
+            },
+            borderRadius: {
+              sm: "6px",
+              DEFAULT: "12px",
+              md: "16px",
+              lg: "24px",
+              xl: "32px",
+              full: "9999px",
+            },
+            spacing: {
+              "gutter-xs": "4px",
+              "gutter-sm": "8px",
+              "gutter-md": "16px",
+              "gutter-lg": "24px",
+              "gutter-xl": "32px",
+              section: "64px",
+              "page-margin": "24px",
+            },
+            fontFamily: {
+              display: ['"Noto Serif Devanagari"', "sans-serif"],
+              headline: ['"Noto Serif Devanagari"', "sans-serif"],
+              title: ['"Poppins"', "sans-serif"],
+              body: ['"Poppins"', "sans-serif"],
+              label: ['"Poppins"', "sans-serif"],
+            },
+            fontSize: {
+              "display-lg": [
+                "48px",
+                {
+                  lineHeight: "60px",
+                  letterSpacing: "-0.25px",
+                  fontWeight: "700",
+                },
+              ],
+              "display-lg-mobile": [
+                "32px",
+                { lineHeight: "42px", letterSpacing: "0px", fontWeight: "700" },
+              ],
+              "headline-lg": [
+                "36px",
+                { lineHeight: "46px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-lg-mobile": [
+                "26px",
+                { lineHeight: "34px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "headline-md": [
+                "24px",
+                { lineHeight: "32px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-lg": [
+                "20px",
+                { lineHeight: "28px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "title-md": [
+                "16px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "600" },
+              ],
+              "body-lg": [
+                "17px",
+                { lineHeight: "28px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "body-md": [
+                "15px",
+                { lineHeight: "24px", letterSpacing: "0px", fontWeight: "400" },
+              ],
+              "label-lg": [
+                "14px",
+                {
+                  lineHeight: "20px",
+                  letterSpacing: "0.25px",
+                  fontWeight: "600",
+                },
+              ],
+              "label-sm": [
+                "12px",
+                {
+                  lineHeight: "16px",
+                  letterSpacing: "0.5px",
+                  fontWeight: "500",
+                },
+              ],
+            },
+            transitionDuration: {
+              "state-change": "180ms",
+              "surface-enter": "300ms",
+              "surface-exit": "200ms",
+            },
+            transitionDelay: {
+              "state-change": "0ms",
+              "surface-enter": "0ms",
+              "surface-exit": "0ms",
+            },
+            transitionTimingFunction: {
+              "state-change": "ease-out",
+              "surface-enter": "cubic-bezier(0.2, 0, 0, 1)",
+              "surface-exit": "cubic-bezier(0.3, 0, 1, 1)",
+            },
+          },
+        },
+      };
+      if (typeof module !== "undefined")
+        module.exports = globalThis.tailwind.config;
+    </script>
+    <script>
+      if (
+        window.tailwind &&
+        window.tailwind.config &&
+        window.tailwind.config.theme &&
+        window.tailwind.config.theme.extend
+      ) {
+        Object.assign(window.tailwind.config.theme.extend.colors, {
+          "deep-maroon": "#4E270F",
+          "dark-brown": "#341301",
+          "deep-saffron": "#9B4500",
+          "temple-gold": "#D99B26",
+          "warm-ivory": "#FFF8F4",
+          "soft-beige": "#F8ECE1",
+          "light-primary": "#4E270F",
+          "light-on-primary": "#FFF8F4",
+          "light-primary-container": "#B45309",
+          "light-on-primary-container": "#FFFFFF",
+          "light-secondary": "#FDBA45",
+          "light-on-secondary": "#281900",
+          "light-surface": "#FFF8F4",
+          "light-on-surface": "#201B14",
+          "light-surface-container-low": "#FEF1E7",
+          "light-surface-container": "#F8ECE1",
+          "light-surface-container-high": "#F2E6DC",
+          "light-on-surface-variant": "#51443D",
+          "light-outline": "#84746C",
+          "light-outline-variant": "#D6C3BA",
+          "whatsapp-teal": "#0F766E",
+          "whatsapp-green": "#25D366",
+          "whatsapp-green-dark": "#15803D",
+        });
+        Object.assign(window.tailwind.config.theme.extend.fontFamily, {
+          display: [
+            '"Tiro Devanagari Hindi"',
+            '"Noto Serif Gujarati"',
+            "serif",
+          ],
+          headline: [
+            '"Tiro Devanagari Hindi"',
+            '"Noto Serif Gujarati"',
+            "serif",
+          ],
+          title: [
+            '"Plus Jakarta Sans"',
+            '"Hind"',
+            '"Noto Sans Gujarati"',
+            "sans-serif",
+          ],
+          body: [
+            '"Plus Jakarta Sans"',
+            '"Hind"',
+            '"Noto Sans Gujarati"',
+            "sans-serif",
+          ],
+          label: [
+            '"Plus Jakarta Sans"',
+            '"Hind"',
+            '"Noto Sans Gujarati"',
+            "sans-serif",
+          ],
+        });
+      }
+    </script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Tiro+Devanagari+Hindi:ital@0;1&amp;family=Noto+Serif+Gujarati:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Hind:wght@400;500;600&amp;family=Noto+Sans+Gujarati:wght@400;500;600&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+      rel="stylesheet"
+    />
+    <style>
+      .material-symbols-outlined,
+      .material-symbols-rounded,
+      .material-symbols-sharp,
+      .material-icons {
+        display: inline-block;
+        width: 1em;
+        height: 1em;
+        line-height: 1 !important;
+        box-sizing: content-box;
+        overflow: hidden;
+        white-space: nowrap;
+        direction: ltr;
+        vertical-align: middle;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      .sanctum-halo {
+        background: radial-gradient(
+          circle at center,
+          rgba(217, 155, 38, 0.45) 0%,
+          rgba(180, 83, 9, 0.22) 45%,
+          rgba(78, 39, 15, 0) 72%
+        );
+      }
+      .mandala-cream-bg {
+        background: radial-gradient(
+          circle at 50% 50%,
+          #fff8f4 35%,
+          #f6e5d3 100%
+        );
+      }
+      .mandala-peach-bg {
+        background: radial-gradient(
+          circle at 50% 50%,
+          #fef3e8 30%,
+          #f2dcc4 100%
+        );
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-[1024px] bg-light-surface text-light-on-surface font-body antialiased selection:bg-temple-gold/30"
+    data-stitch-vh="min-h-[1024px]===min-h-screen"
+  >
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
