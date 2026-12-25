@@ -1,0 +1,39 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined,
+.material-symbols-rounded,
+.material-symbols-sharp,
+.material-icons {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.sanctum-halo {
+  background: radial-gradient(
+    circle at center,
+    rgba(217, 155, 38, 0.45) 0%,
+    rgba(180, 83, 9, 0.22) 45%,
+    rgba(78, 39, 15, 0) 72%
+  );
+}
+
+.mandala-cream-bg {
+  background: radial-gradient(circle at 50% 50%, #fff8f4 35%, #f6e5d3 100%);
+}
+
+.mandala-peach-bg {
+  background: radial-gradient(circle at 50% 50%, #fef3e8 30%, #f2dcc4 100%);
+}

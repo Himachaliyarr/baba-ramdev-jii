@@ -4,6 +4,7 @@ import pageMarkup from "./pageMarkup.js";
 import generateOrderReceiptPdf from "./receipt.js";
 import legacyBehavior from "./legacyBehavior.js?raw";
 import "./reels.css";
+import "./referenceMandala.css";
 
 const allowedHandlers = new Set([
   "setLanguage",
@@ -54,6 +55,12 @@ const reelCardDetails = {
 };
 
 const whatsappEnquiryUrl = "https://wa.me/917976653204";
+
+function isFloralOrnament(node) {
+  return node.name === "svg" && node.children?.some(
+    (child) => child.name === "use" && child.attribs?.href?.startsWith("#floral-"),
+  );
+}
 
 function ReelCard({ title, embedUrl, reel }) {
   const dialogRef = useRef(null);
@@ -188,11 +195,28 @@ function renderPage() {
   const options = {
     replace(node) {
       if (node.type !== "tag") return;
+      if (isFloralOrnament(node)) {
+        return <></>;
+      }
+      if (
+        node.name === "a" &&
+        node.attribs.class?.split(/\s+/).includes("fixed") &&
+        node.attribs.class.includes("border-whatsapp-green")
+      ) {
+        return <></>;
+      }
       if (node.name === "iframe" && reelCardDetails[node.attribs.title]) {
         return renderReelCard(node);
       }
 
       const props = attributesToProps(node.attribs);
+      if (
+        node.name === "section" &&
+        node.attribs.id !== "home" &&
+        node.children.some(isFloralOrnament)
+      ) {
+        props.className += " reference-mandala-section";
+      }
       const isWhatsAppLink =
         node.name === "a" &&
         node.attribs.class?.includes("border-whatsapp-green");
