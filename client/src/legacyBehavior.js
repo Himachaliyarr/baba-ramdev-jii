@@ -61,14 +61,6 @@ function closeMobileMenu() {
   menu.setAttribute("hidden", "");
   icon.textContent = "menu";
 }
-function openReelModal(title, desc) {
-  document.getElementById("reel-modal-title").textContent = title;
-  document.getElementById("reel-modal-desc").textContent = desc;
-  document.getElementById("reel-modal").removeAttribute("hidden");
-}
-function closeReelModal() {
-  document.getElementById("reel-modal").setAttribute("hidden", "");
-}
 function openOrderModal() {
   document.getElementById("order-modal").removeAttribute("hidden");
 }

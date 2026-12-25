@@ -10,8 +10,6 @@ const allowedHandlers = new Set([
   "closeMobileMenu",
   "selectDetail",
   "updateQty",
-  "openReelModal",
-  "closeReelModal",
   "closeOrderModal",
   "submitOrder",
 ]);
