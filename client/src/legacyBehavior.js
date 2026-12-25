@@ -66,7 +66,12 @@ function openOrderModal() {
 }
 function closeOrderModal() {
   document.getElementById("order-modal").setAttribute("hidden", "");
-  document.getElementById("order-feedback").setAttribute("hidden", "");
+  var feedback = document.getElementById("order-feedback");
+  feedback.setAttribute("hidden", "");
+  if (feedback.dataset.receiptUrl) {
+    URL.revokeObjectURL(feedback.dataset.receiptUrl);
+    delete feedback.dataset.receiptUrl;
+  }
 }
 async function submitOrder(e) {
   e.preventDefault();
@@ -75,17 +80,18 @@ async function submitOrder(e) {
   var submitButton = form.querySelector('button[type="submit"]');
   submitButton.disabled = true;
   try {
+    var orderDetails = {
+      name: form.elements.name.value,
+      phone: form.elements.phone.value,
+      address: form.elements.address.value,
+      quantity: currentQty,
+    };
     var response = await fetch(
       (window.__API_BASE_URL__ || "") + "/api/orders",
       {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: form.elements.name.value,
-          phone: form.elements.phone.value,
-          address: form.elements.address.value,
-          quantity: currentQty,
-        }),
+        body: JSON.stringify(orderDetails),
       },
     );
     var result = await response.json();
@@ -94,7 +100,35 @@ async function submitOrder(e) {
     feedback.textContent =
       window.__ORDER_SUCCESS_MESSAGE__ + " (Order ID: " + result.orderId + ")";
     feedback.classList.remove("text-red-700");
+    feedback.removeAttribute("hidden");
     form.reset();
+    try {
+      var receiptBlob = await window.__GENERATE_ORDER_RECEIPT__(
+        Object.assign({}, orderDetails, result),
+      );
+      if (feedback.dataset.receiptUrl)
+        URL.revokeObjectURL(feedback.dataset.receiptUrl);
+      var receiptUrl = URL.createObjectURL(receiptBlob);
+      feedback.dataset.receiptUrl = receiptUrl;
+      var downloadLink = document.createElement("a");
+      downloadLink.href = receiptUrl;
+      downloadLink.download = "Ramdev-Murti-Order-" + result.orderId + ".pdf";
+      downloadLink.textContent = "बिल डाउनलोड करें (PDF)";
+      downloadLink.className =
+        "inline-flex items-center justify-center rounded-full bg-temple-gold px-5 py-3 font-semibold text-deep-maroon shadow-sm";
+      downloadLink.style.display = "inline-block";
+      downloadLink.style.marginTop = "0.75rem";
+      downloadLink.style.textDecoration = "none";
+      feedback.appendChild(document.createElement("br"));
+      feedback.appendChild(downloadLink);
+      downloadLink.click();
+    } catch (receiptError) {
+      console.error("Order receipt PDF generation failed:", receiptError);
+      var receiptErrorMessage = document.createElement("span");
+      receiptErrorMessage.textContent =
+        " PDF बिल अभी नहीं बन पाया। कृपया ऑर्डर ID के साथ सहायता से संपर्क करें।";
+      feedback.appendChild(receiptErrorMessage);
+    }
   } catch (error) {
     feedback.textContent =
       error.message || "Order could not be submitted. Please try again.";

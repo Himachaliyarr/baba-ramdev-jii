@@ -1,6 +1,7 @@
 import { createElement, useEffect } from "react";
 import parse, { attributesToProps, domToReact } from "html-react-parser";
 import pageMarkup from "./pageMarkup.js";
+import generateOrderReceiptPdf from "./receipt.js";
 import legacyBehavior from "./legacyBehavior.js?raw";
 
 const allowedHandlers = new Set([
@@ -125,6 +126,7 @@ export default function App() {
     window.__ORDER_SUCCESS_MESSAGE__ = document
       .getElementById("order-feedback")
       .textContent.trim();
+    window.__GENERATE_ORDER_RECEIPT__ = generateOrderReceiptPdf;
 
     const script = document.createElement("script");
     script.textContent = legacyBehavior;
@@ -134,6 +136,7 @@ export default function App() {
       script.remove();
       delete window.__API_BASE_URL__;
       delete window.__ORDER_SUCCESS_MESSAGE__;
+      delete window.__GENERATE_ORDER_RECEIPT__;
     };
   }, []);
 

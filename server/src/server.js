@@ -40,7 +40,17 @@ app.post('/api/orders', async (req, res, next) => {
       total: unitPrice * quantity,
     });
 
-    res.status(201).json({ message: 'Order received successfully.', orderId: order._id });
+    res.status(201).json({
+      message: 'Order received successfully.',
+      orderId: order._id.toString(),
+      createdAt: order.createdAt,
+      name: order.name,
+      phone: order.phone,
+      address: order.address,
+      quantity: order.quantity,
+      unitPrice: order.unitPrice,
+      total: order.total,
+    });
   } catch (error) {
     next(error);
   }
@@ -62,7 +72,12 @@ app.use((error, _req, res, _next) => {
 });
 
 async function start() {
-  await mongoose.connect(process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/ramdev_murti');
+  const mongoUri = process.env.MONGODB_URI && process.env.MONGODB_URI.trim();
+  if (!mongoUri) {
+    throw new Error('MONGODB_URI is required in the project-root .env file.');
+  }
+
+  await mongoose.connect(mongoUri, { serverSelectionTimeoutMS: 10000 });
   app.listen(port, () => {
     console.log(`Ramdev Murti API listening on port ${port}`);
   });
